@@ -177,20 +177,11 @@ const observer = new IntersectionObserver((entries) => {
 
 // Observe elements for animation
 document.addEventListener('DOMContentLoaded', () => {
-    const animateElements = document.querySelectorAll('.product-card, .feature, .gallery-item, .contact-item');
+    const animateElements = document.querySelectorAll('.feature, .gallery-item, .contact-item');
     animateElements.forEach(el => observer.observe(el));
 });
 
-// Product card hover effects
-document.querySelectorAll('.product-card').forEach(card => {
-    card.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-10px) scale(1.02)';
-    });
-    
-    card.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0) scale(1)';
-    });
-});
+
 
 // Gallery item click effects
 document.querySelectorAll('.gallery-item').forEach(item => {
@@ -360,7 +351,7 @@ document.addEventListener('keydown', (e) => {
 
 // Add touch support for mobile devices
 if ('ontouchstart' in window) {
-    document.querySelectorAll('.product-card, .gallery-item').forEach(item => {
+    document.querySelectorAll('.gallery-item').forEach(item => {
         item.addEventListener('touchstart', function() {
             this.style.transform = 'scale(0.98)';
         });
